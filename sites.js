@@ -1,6 +1,17 @@
 // 掲載サイトの一覧。1件追加するときは、この配列に1つ足して img/ に画像を置く。
 // job: 絞り込みに使う職種。credit: サイトの持ち主の表記（各サイトの公開情報に合わせる）。
 window.SITES = [
+  { slug: "nagi-yoshida", name: "Nagi Yoshida（ヨシダナギ）Official Web Site", url: "https://nagi-yoshida.com/", credit: "ヨシダナギ", job: "フォトグラファー", tags: ["写真", "ダーク"], added: "2026/11/30" },
+  { slug: "hasegawa-hiroshi", name: "ウェブデザイン hasegawahiroshi.jp", url: "https://hasegawahiroshi.jp/", credit: "長谷川寛", job: "Webデザイナー", tags: ["文字が主役", "縦書き"], added: "2026/11/30" },
+  { slug: "takahiro-yasuda", name: "TAKAHIRO YASUDA", url: "https://yasudatakahiro.com/", credit: "安田昂弘", job: "アートディレクター", tags: ["ダーク"], added: "2026/11/30" },
+  { slug: "chihiro-tanno", name: "Chihiro Tanno Photography", url: "https://chihirotanno.com/", credit: "丹野千尋", job: "フォトグラファー", tags: ["写真", "シンプル"], added: "2026/11/30" },
+  { slug: "makoto-hirao", name: "MAKOTO HIRAO PORTFOLIO", url: "https://hiraomakoto.jp/", credit: "平尾誠", job: "Webデザイナー", tags: ["文字が主役", "ダーク"], added: "2026/11/30" },
+  { slug: "coton-design", name: "coton design", url: "https://coton-design.com/", credit: "酒井博子", job: "グラフィックデザイナー", tags: ["シンプル"], added: "2026/11/30" },
+  { slug: "ittetsu-matsuoka", name: "Ittetsu Matsuoka", url: "https://ittetsumatsuoka.com/", credit: "松岡一哲", job: "フォトグラファー", tags: ["写真", "ダーク", "余白多め"], added: "2026/11/30" },
+  { slug: "takaaki-sato", name: "佐藤タカアキ | TAKAAKI SATO", url: "https://sato-takaaki.work/", credit: "佐藤タカアキ", job: "Webデザイナー", tags: ["イラスト", "余白多め", "シンプル"], added: "2026/11/30" },
+  { slug: "yosuke-suzuki", name: "写真家 鈴木陽介", url: "https://yosukesuzuki.jp/", credit: "鈴木陽介", job: "フォトグラファー", tags: ["写真", "余白多め", "シンプル"], added: "2026/11/30" },
+  { slug: "taiki-kato", name: "TAIKI KATO | 加藤 タイキ", url: "https://taikikato.jp/", credit: "加藤タイキ", job: "アートディレクター", tags: ["文字が主役", "余白多め", "白黒"], added: "2026/11/30" },
+  { slug: "katoshun", name: "KATOSHUN.com | 加藤俊司作品集", url: "https://katoshun.com/", credit: "加藤俊司", job: "Webデザイナー", tags: ["イラスト", "ダーク"], added: "2026/11/30" },
   { slug: "teraoka-natsumi", name: "イラストレーター・てらおかなつみ公式サイト", url: "https://www.teraokanatsumi.com/", credit: "てらおかなつみ", job: "イラストレーター", tags: ["イラスト", "やさしい"], added: "2026/11/30" },
   { slug: "s5-studios", name: "S5 Studios", url: "https://www.s5-studios.com/", credit: "田渕将吾", job: "アートディレクター", tags: ["写真", "文字が主役"], added: "2026/11/30" },
   { slug: "hisami-kurita", name: "Hisami Kurita Portfolio", url: "https://hsmkrt1996.com/", credit: "Hisami Kurita", job: "エンジニア", tags: ["文字が主役"], added: "2026/11/30" },

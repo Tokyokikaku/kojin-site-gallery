@@ -1,6 +1,8 @@
 // 掲載サイトの一覧。1件追加するときは、この配列に1つ足して img/ に画像を置く。
 // job: 絞り込みに使う職種。credit: サイトの持ち主の表記（各サイトの公開情報に合わせる）。
 window.SITES = [
+  { slug: "mikiya-takimoto", name: "MIKIYA TAKIMOTO PHOTOGRAPH OFFICE - 瀧本幹也", url: "https://mikiyatakimoto.com/", credit: "瀧本幹也", job: "フォトグラファー", tags: ["写真", "余白多め"], added: "2026/11/30" },
+  { slug: "takaya-ohta", name: "TAKAYA OHTA", url: "https://takayaohta.com/", credit: "タカヤ・オオタ", job: "アートディレクター", tags: ["シンプル", "余白多め"], added: "2026/11/30" },
   { slug: "nagi-yoshida", name: "Nagi Yoshida（ヨシダナギ）Official Web Site", url: "https://nagi-yoshida.com/", credit: "ヨシダナギ", job: "フォトグラファー", tags: ["写真", "ダーク"], added: "2026/11/30" },
   { slug: "hasegawa-hiroshi", name: "ウェブデザイン hasegawahiroshi.jp", url: "https://hasegawahiroshi.jp/", credit: "長谷川寛", job: "Webデザイナー", tags: ["文字が主役", "縦書き"], added: "2026/11/30" },
   { slug: "takahiro-yasuda", name: "TAKAHIRO YASUDA", url: "https://yasudatakahiro.com/", credit: "安田昂弘", job: "アートディレクター", tags: ["ダーク"], added: "2026/11/30" },

@@ -14,7 +14,8 @@
   <a class="logo" href="./" aria-label="フリコレ by 外注ドットコム"><img src="img/logo.svg" alt="フリコレ" width="118" height="28"></a>
   <a class="by" href="https://gaichu.tyokikaku.co.jp/" target="_blank" rel="noopener">by 外注ドットコム</a>
   <span class="micro">個人サイト･ポートフォリオサイトの参考サイト集</span>
-  <nav aria-label="メインメニュー"><a class="x" href="https://freelance.tyokikaku.co.jp/" target="_blank" rel="noopener">サイトをつくりたい</a><a class="x" href="https://gaichu.tyokikaku.co.jp/" target="_blank" rel="noopener">仕事を頼みたい</a><a href="./" aria-current="page">サイト一覧</a><a href="about.html">このサイトについて</a></nav>
+  <nav aria-label="メインメニュー"><a href="./" aria-current="page">サイト一覧</a><a href="about.html">このサイトについて</a></nav>
+  <div class="hb"><a class="b1" href="https://freelance.tyokikaku.co.jp/" target="_blank" rel="noopener">個人サイトを作りたい<i aria-hidden="true">→</i></a><a class="b2" href="https://gaichu.tyokikaku.co.jp/" target="_blank" rel="noopener">仕事を頼みたい<i aria-hidden="true">→</i></a></div>
 </div></header>
 <main class="in">
   <div class="top">
@@ -29,7 +30,7 @@
 </main>
 <section class="cta in" aria-label="関連サービス">
   <a class="cb2" href="https://freelance.tyokikaku.co.jp/" target="_blank" rel="noopener">
-    <span class="k">自分のサイトをつくりたいフリーランスの方へ</span>
+    <span class="k">個人サイトを作りたいフリーランスの方へ</span>
     <b>個人サイトとマーケ支援で、顧客獲得を全力サポート</b>
     <span class="go">Freelance Growth を見る<i aria-hidden="true">→</i></span>
   </a>
@@ -52,6 +53,7 @@
   const host = u => new URL(u).hostname.replace(/^www\./, '');
   const hit = (s, f) => (!f.job || s.job === f.job) && (!f.tag || s.tags.includes(f.tag)) && (!f.q || (s.name + s.credit + s.job).toLowerCase().includes(f.q));
   const count = (list, pick) => { const m = new Map(); list.forEach(s => [].concat(pick(s)).forEach(k => m.set(k, (m.get(k) || 0) + 1))); return m; };
+  const MID = `<li class="mid"><a class="b1" href="https://freelance.tyokikaku.co.jp/" target="_blank" rel="noopener"><span>個人サイトを作りたいフリーランスの方へ</span><b>Freelance Growth を見る<i aria-hidden="true">→</i></b></a><a class="b2" href="https://gaichu.tyokikaku.co.jp/" target="_blank" rel="noopener"><span>フリーランスに仕事を頼みたい企業の方へ</span><b>外注ドットコム を見る<i aria-hidden="true">→</i></b></a></li>`;
   const draw = () => {
     const base = S.filter(s => hit(s, { ...st, job: null })), jc = count(base, s => s.job);
     $('tabs').innerHTML = `<button type="button" role="tab" class="tab" data-job="" aria-selected="${!st.job}">すべて<span class="tnum">${base.length}</span></button>` +
@@ -61,7 +63,7 @@
     const list = S.filter(s => hit(s, st));
     $('n').textContent = list.length;
     $('reset').hidden = !(st.job || st.tag || st.q);
-    $('list').innerHTML = list.length ? '<ul class="grid">' + list.map(s => `<li><div class="card">
+    $('list').innerHTML = list.length ? '<ul class="grid">' + list.map((s, i) => (i === 12 ? MID : '') + `<li><div class="card">
   <a class="all" href="${s.url}" target="_blank" rel="noreferrer noopener" aria-label="${esc(s.name)} を新しいタブで開く"></a>
   <span class="media"><img src="img/${s.slug}.jpg" alt="" loading="lazy"></span>
   <span class="cb"><span class="nm">${esc(s.name)}</span>

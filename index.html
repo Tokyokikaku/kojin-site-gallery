@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOJIN SITE | 個人サイト･ポートフォリオサイトの参考サイト集</title>
+<meta name="description" content="個人サイトやポートフォリオサイトをつくるときの参考になる、国内のフリーランス･個人のサイトを集めたリンク集です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;800&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hd">
+  <a class="lg" href="./"><b>KOJIN SITE</b><span>個人サイト制作の参考になる国内のステキなサイト集</span></a>
+  <label class="sr"><input id="q" type="search" placeholder="サイト名･持ち主の名前で検索" aria-label="サイト名･持ち主の名前で検索"><svg viewBox="0 0 16 16" fill="none" stroke="#555" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></label>
+</header>
+
+<nav class="sd" aria-label="メニュー">
+  <div class="k"><a href="./">サイト一覧</a><a href="./?fav=1" id="favlink">お気に入り</a></div>
+  <a class="b" href="about.html">このサイトについて</a>
+</nav>
+
+<main class="wrap">
+  <div class="fl" id="fl" role="group" aria-label="絞り込み"></div>
+  <p class="ct" id="ct" aria-live="polite"></p>
+  <div class="gr" id="gr"></div>
+</main>
+
+<footer class="ft"><div class="wrap">
+  <b>KOJIN SITE</b>
+  <nav><a href="about.html">このサイトについて</a><a href="about.html#beforeusing">ご利用にあたって</a><a href="about.html#contact">お問い合わせ</a><a href="https://www.tyokikaku.co.jp/">運営：東京企画合同会社</a></nav>
+</div></footer>
+
+<script src="sites.js"></script>
+<script>
+{
+  const S = window.SITES, gr = document.getElementById('gr'), fl = document.getElementById('fl'), ct = document.getElementById('ct'), q = document.getElementById('q');
+  const st = { job: '', tag: '', fav: new URLSearchParams(location.search).get('fav') === '1' };
+  let favs = [];
+  try { favs = JSON.parse(localStorage.getItem('kojin-fav') || '[]'); } catch (e) {}
+  const save = () => { try { localStorage.setItem('kojin-fav', JSON.stringify(favs)); } catch (e) {} };
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const uniq = a => [...new Set(a)];
+  const jobs = uniq(S.map(s => s.job)), tags = uniq(S.flatMap(s => s.tags));
+  const btn = (k, v, label) => `<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${st[k] === v}">${esc(label)}</button>`;
+  const drawFilters = () => { fl.innerHTML = btn('job', '', 'すべて') + jobs.map(j => btn('job', j, j)).join('') + '<i></i>' + tags.map(t => btn('tag', t, t)).join(''); };
+  const draw = () => {
+    const w = q.value.trim().toLowerCase();
+    const list = S.filter(s => (!st.job || s.job === st.job) && (!st.tag || s.tags.includes(st.tag)) && (!st.fav || favs.includes(s.slug)) && (!w || (s.name + s.credit).toLowerCase().includes(w)));
+    ct.textContent = (st.fav ? 'お気に入り ' : '') + list.length + '件';
+    gr.innerHTML = list.map(s => `<article class="cd">
+  <a class="th" href="${s.url}" target="_blank" rel="noopener"><img src="img/${s.slug}.jpg" alt="${esc(s.name)}のトップページ" loading="lazy" width="823" height="521"></a>
+  <div class="tr"><h2><a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a></h2>
+  <button class="fv" type="button" data-s="${s.slug}" aria-pressed="${favs.includes(s.slug)}" aria-label="お気に入りに入れる"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5S2 10 2 6a3 3 0 0 1 6-1 3 3 0 0 1 6 1c0 4-6 7.5-6 7.5Z"/></svg></button></div>
+  <p class="mt">${s.tool ? `<span class="tl">${esc(s.tool)}</span>` : ''}<span>${s.added}</span><span>${esc(s.job)}</span><a class="cr" href="${s.url}" target="_blank" rel="noopener">クレジット：${esc(s.credit)}</a></p>
+</article>`).join('') || `<p class="em">${st.fav ? 'お気に入りはまだありません。' : '該当するサイトがありません。'}</p>`;
+  };
+  fl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k, v = b.dataset.v; st[k] = k === 'tag' && st.tag === v ? '' : v; drawFilters(); draw(); });
+  gr.addEventListener('click', e => { const b = e.target.closest('.fv'); if (!b) return; const s = b.dataset.s; favs = favs.includes(s) ? favs.filter(x => x !== s) : [...favs, s]; save(); draw(); });
+  q.addEventListener('input', draw);
+  drawFilters(); draw();
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,20 @@
 // 掲載サイトの一覧。1件追加するときは、この配列に1つ足して img/ に画像を置く。
 // job: 絞り込みに使う職種。credit: サイトの持ち主の表記（各サイトの公開情報に合わせる）。
 window.SITES = [
+  { slug: "teraoka-natsumi", name: "イラストレーター・てらおかなつみ公式サイト", url: "https://www.teraokanatsumi.com/", credit: "てらおかなつみ", job: "イラストレーター", tags: ["イラスト", "やさしい"], added: "2026/11/30" },
+  { slug: "s5-studios", name: "S5 Studios", url: "https://www.s5-studios.com/", credit: "田渕将吾", job: "アートディレクター", tags: ["写真", "文字が主役"], added: "2026/11/30" },
+  { slug: "hisami-kurita", name: "Hisami Kurita Portfolio", url: "https://hsmkrt1996.com/", credit: "Hisami Kurita", job: "エンジニア", tags: ["文字が主役"], added: "2026/11/30" },
+  { slug: "doisena", name: "Illustrator どいせな ポートフォリオサイト", url: "https://doisena.jp/", credit: "どいせな", job: "イラストレーター", tags: ["イラスト"], added: "2026/11/30" },
+  { slug: "tomizu-ikkan", name: "遠水 イッカン｜TOMIZU IKKAN", url: "https://ikkaaannnn.com/", credit: "遠水イッカン", job: "Webデザイナー", tags: ["写真", "余白多め"], added: "2026/11/30" },
+  { slug: "kodo-nishimura", name: "Kodo Nishimura", url: "https://www.kodonishimura.com/", credit: "西村宏堂", job: "アーティスト", tags: ["写真", "白黒"], added: "2026/11/30" },
+  { slug: "momotaro", name: "MOMOTARO | WEB DESIGNER", url: "https://momotaro.design/", credit: "Shotaro Momoi", job: "Webデザイナー", tags: ["写真", "ダーク", "文字が主役"], added: "2026/11/30" },
+  { slug: "grumpychan", name: "グランピーちゃん｜イラストレーター", url: "https://grumpychan.studio.site/", credit: "グランピーちゃん", job: "イラストレーター", tags: ["イラスト", "シンプル", "余白多め"], tool: "Studio", added: "2026/11/30" },
+  { slug: "maima", name: "maima.me", url: "https://maima.me/", credit: "Mai Imakita", job: "Webデザイナー", tags: ["シンプル", "余白多め"], added: "2026/11/30" },
+  { slug: "ryo-okawara", name: "大川原亮 | RYO OKAWARA", url: "https://www.ryookawara.com/", credit: "大川原亮", job: "イラストレーター", tags: ["イラスト", "ダーク"], added: "2026/11/30" },
+  { slug: "oono-taro", name: "おおのたろう OONOTARO ALL STAR WEB", url: "https://www.taro-allstars.com/", credit: "おおのたろう", job: "イラストレーター", tags: ["イラスト", "シンプル"], added: "2026/11/30" },
+  { slug: "mochico", name: "モチコの漫画・イラストポートフォリオ", url: "https://www.mochicodiary.com/", credit: "モチコ", job: "イラストレーター", tags: ["イラスト", "やさしい"], added: "2026/11/30" },
+  { slug: "akinori-oishi", name: "Akinori Oishi", url: "https://www.aki-air.com/1", credit: "大石暁規", job: "イラストレーター", tags: ["イラスト", "シンプル"], added: "2026/11/30" },
+  { slug: "study-yusaku", name: "STUDYくるくる｜イラストレーター", url: "https://www.studykurukuru.com/", credit: "STUDY優作", job: "イラストレーター", tags: ["イラスト", "シンプル"], added: "2026/11/30" },
   { slug: "tashi", name: "tashi Illustration & Design Portfolio", url: "https://tashi.design/", credit: "tashi", job: "イラストレーター", tags: ["イラスト", "やさしい"], added: "2026/11/30" },
   { slug: "cyan", name: "CYAN｜グラフィックデザイナー岡田友香梨 作品集", url: "https://cyandesign.jp/", credit: "岡田友香梨", job: "グラフィックデザイナー", tags: ["写真", "余白多め"], added: "2026/11/30" },
   { slug: "typo", name: "typo キャッチコピーだけじゃないコピーライター", url: "https://typo.tokyo/", credit: "田中ヤスヒロ", job: "コピーライター", tags: ["文字が主役", "白黒"], added: "2026/11/30" },
